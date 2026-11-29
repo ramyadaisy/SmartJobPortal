@@ -81,6 +81,9 @@ body {
 .login-card a {
   color: #6366f1;
   text-decoration: none;
+  display: block;
+  text-align: center;
+  margin-top: 10px;
 }
 
 @media (max-width: 600px) {
