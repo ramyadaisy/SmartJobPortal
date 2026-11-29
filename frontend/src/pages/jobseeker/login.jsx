@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 
@@ -24,13 +23,23 @@ function Login() {
 
     const registerdata = location.state;
 
+    console.log("Login data");
+    console.log({
+      username: logindata.username
+    });
 
+    console.log("Register data");
+    console.log({
+      name: registerdata?.name,
+      email: registerdata?.email,
+      age: registerdata?.age
+    });
 
     if (
-      registerdata &&
       logindata.username === registerdata.name &&
       logindata.password === registerdata.password
     ) {
+      console.log("if success")
       navigate("/dashboard", {
         state: { username: logindata.username }
       });
@@ -52,6 +61,7 @@ function Login() {
           <input
             type="text"
             placeholder="Enter your username"
+            autoComplete="username"
             required
             name="username"
             onChange={handlechange}
@@ -60,6 +70,7 @@ function Login() {
           <input
             type="password"
             placeholder="Enter your password"
+            autoComplete="current-password"
             required
             name="password"
             onChange={handlechange}
@@ -68,6 +79,7 @@ function Login() {
           <button type="submit">Login</button>
 
         </form>
+
         <p>New User? <Link to="/">Register</Link></p>
         <p><Link to="/recruiterlogin">Recruiter Login</Link></p>
 

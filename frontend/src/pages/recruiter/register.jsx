@@ -1,4 +1,3 @@
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../../components/FormSchema/registerschema";
@@ -17,6 +16,13 @@ function Register() {
   });
 
   function onSubmit1(data) {
+
+    console.log("Registration data");
+    console.log({
+      name: data.name,
+      email: data.email,
+      age: data.age
+    });
 
     alert("Registration successful");
 
@@ -38,6 +44,7 @@ function Register() {
           <input
             type="text"
             placeholder="Enter your name"
+            autoComplete="name"
             {...register("name")}
           />
           <p className="error">{errors.name?.message}</p>
@@ -45,6 +52,7 @@ function Register() {
           <input
             type="email"
             placeholder="Enter your email"
+            autoComplete="username"
             {...register("email")}
           />
           <p className="error">{errors.email?.message}</p>
@@ -52,6 +60,7 @@ function Register() {
           <input
             type="password"
             placeholder="Enter your password"
+            autoComplete="new-password"
             {...register("password")}
           />
           <p className="error">{errors.password?.message}</p>
@@ -66,6 +75,7 @@ function Register() {
           <button type="submit">Register</button>
 
         </form>
+
         <Link to="/recruiterlogin">Login</Link>
         <p><Link to="/">Job Seeker Register</Link></p>
 
