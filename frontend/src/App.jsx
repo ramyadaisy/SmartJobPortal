@@ -11,6 +11,7 @@ import RecruiterLayout from "./pages/recruiter/recruiterlayout"
 import RecruiterDashboard from "./pages/recruiter/dashboard"
 import Postjob from "./pages/recruiter/postjob"
 import Applicants from "./pages/recruiter/applicants"
+import JobSeekerLayout from "./pages/jobseeker/jobseekerLayout";
 
 function App(){
     return(
@@ -21,6 +22,11 @@ function App(){
             <Route path="/dashboard" element={<Dashboard/>}/>
             <Route path="/jobs" element={<BrowseJobs/>}/>
             <Route path="/applications" element={<Applications/>}/>
+            <Route path="/jobseekerlayout" element={<JobSeekerLayout/>}>
+                <Route path="dashboard" element={<Dashboard/>}/>
+                <Route path="jobs" element={<BrowseJobs/>}/>
+                 <Route path="applications" element={<Applications/>}/>
+            </Route>
             <Route path="/recruiterlogin" element={<RecruiterLogin/>}/>
             <Route path="/recruiterregister" element={<RecruiterRegister/>}/>
             <Route path="/recruiterlayout" element={<RecruiterLayout/>}>

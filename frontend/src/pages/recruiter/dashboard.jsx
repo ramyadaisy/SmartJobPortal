@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import API from "../../components/api";
 
 function Dashboard() {
-
     const location = useLocation();
 
     const [userData, setUserdata] = useState("");
@@ -20,9 +19,7 @@ function Dashboard() {
     return (
         <>
           <h2>Recruiter Dashboard</h2>
-
-          <div>{userData.username}</div>
-
+          <div>{userData.name}</div>
           <button onClick={checkendpoint}>click</button>
         </>
     );

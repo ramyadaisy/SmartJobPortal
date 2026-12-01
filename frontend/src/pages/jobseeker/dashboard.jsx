@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import API from "../../components/api";
 
 function Dashboard() {
-
     const location = useLocation();
-
+    const navigate = useNavigate();
     const [userData, setUserdata] = useState("");
 
     useEffect(() => {
@@ -21,15 +20,10 @@ function Dashboard() {
         <>
           <h2>Job Seeker Dashboard</h2>
 
-          <div>{userData.username}</div>
+          <div>{userData.name}</div>
 
           <button onClick={checkendpoint}>click</button>
 
-          <div><Link to="/jobs">Browse Jobs</Link></div>
-
-          <div><Link to="/applications">Applications</Link></div>
-
-          <Link to="/login">Logout</Link>
         </>
     );
 }

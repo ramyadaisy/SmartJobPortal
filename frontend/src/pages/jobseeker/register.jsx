@@ -1,86 +1,44 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../../components/FormSchema/registerschema";
-import { useNavigate, Link } from "react-router-dom";
-import API from "../../components/api";
+import { useNavigate } from "react-router-dom";
+import API from "../../components/api"
+import "../../App.css";
 
 function Register() {
-
   const navigate = useNavigate();
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+  const{register, handleSubmit, formState:{errors}} = useForm({
     resolver: zodResolver(registerschema)
   });
-
-  const onSubmit1 = async (data) => {
-    try {
-        const response = await API.post("/api/users/register", data);
-
-        if (response.data.success === true) {
-            alert("Registration successful");
-            navigate("/login", { state: data });
-        }
-    } catch (error) {
-        alert(error.response?.data?.message || "Registration failed");
+  const onSubmit1 = async(data) => {
+    console.log(data)
+    try{
+      const response = await API.post("/api/users/register",data)
+      if(response.data.success===true){
+        alert("Registration successful");
+        navigate("/login")
+      }
+    }
+    catch(error){
+      console.log(error.response?.data);
     }
 }
-
   return (
-    <div className="login-page">
-
-      <div className="login-card">
-
+    <>
+      <form className="register" onSubmit={handleSubmit(onSubmit1)}>
         <h2>Smart Job Portal</h2>
         <h3>Job Seeker Register</h3>
-
-        <form onSubmit={handleSubmit(onSubmit1)}>
-
-          <input
-            type="text"
-            placeholder="Enter your name"
-            autoComplete="name"
-            {...register("name")}
-          />
-          <p className="error">{errors.name?.message}</p>
-
-          <input
-            type="email"
-            placeholder="Enter your email"
-            autoComplete="username"
-            {...register("email")}
-          />
-          <p className="error">{errors.email?.message}</p>
-
-          <input
-            type="password"
-            placeholder="Enter your password"
-            autoComplete="new-password"
-            {...register("password")}
-          />
-          <p className="error">{errors.password?.message}</p>
-
-          <input
-            type="number"
-            placeholder="Enter your age"
-            {...register("age")}
-          />
-          <p className="error">{errors.age?.message}</p>
-
-          <button type="submit">Register</button>
-
-        </form>
-
-        <Link to="/login">Login</Link>
-        <p><Link to="/recruiterregister">Recruiter Register</Link></p>
-
-      </div>
-
-    </div>
+        <input type="text" placeholder="Enter your name" {...register("name")} />
+        <p>{errors.name?.message}</p>
+        <input type="email" placeholder="Enter your email" {...register("email")} />
+        <p>{errors.email?.message}</p>
+        <input type="password" placeholder="Enter your password" {...register("password")} />
+        <p>{errors.password?.message}</p>
+        <input type="number" placeholder="Enter your age" {...register("age")} />
+        <p>{errors.age?.message}</p>
+        <button type="submit">Register</button>
+      </form>
+    </>
   );
 }
-
 export default Register;
