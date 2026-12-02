@@ -21,8 +21,8 @@ function Login() {
     e.preventDefault();
     try{
       const response=await API.post("/api/users/login",logindata)
-      console.log(response.data)
       if(response.data.success===true){
+        localStorage.setItem("token", response.data.token)
         alert("Login successful");
         navigate("/jobseekerLayout/dashboard",{state:response.data.user})
       }

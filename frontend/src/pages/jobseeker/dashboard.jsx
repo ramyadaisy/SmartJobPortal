@@ -12,18 +12,22 @@ function Dashboard() {
     }, [])
 
     const checkendpoint = async () => {
-        const response = await API.get("/api/get");
-        console.log(response.data);
+        const token = localStorage.getItem("token")
+        const response = await API.get("/api/get", {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+        console.log(response.data)
     }
 
     return (
         <>
-          <h2>Job Seeker Dashboard</h2>
+            <h2>Job Seeker Dashboard</h2>
 
-          <div>{userData.name}</div>
+            <div>{userData.name}</div>
 
-          <button onClick={checkendpoint}>click</button>
-
+            <button onClick={checkendpoint}>click</button>
         </>
     );
 }
