@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../../components/api"
+import { jwtDecode } from "jwt-decode";
 import "../../App.css";
 
 function RecruiterLogin() {
@@ -21,11 +22,15 @@ function RecruiterLogin() {
     e.preventDefault();
     try{
       const response=await API.post("/api/users/login",logindata)
-      console.log(response.data)
       if(response.data.success===true){
-        localStorage.setItem("token", response.data.token)
-        alert("Login successful");
-        navigate("/recruiterlayout/dashboard",{state:response.data.user})
+        const decode = jwtDecode(response.data.token)
+        if(decode.role === "recruiter"){
+          localStorage.setItem("token",response.data.token)
+          alert("login successful")
+          navigate("/recruiterlayout/dashboard")
+        }else{
+          alert("Invalid role")
+        }
       }
     }
     catch(error){

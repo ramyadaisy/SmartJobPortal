@@ -5,6 +5,8 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 const authmiddleware = require("./middleware/authmiddleware")
+const errormiddleware = require("./middleware/errorhandlemiddleware")
+const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 
 const app = express()
@@ -19,7 +21,10 @@ app.get("/api/get",authmiddleware,(req,res)=>{
     })
 })
 
+app.use("/api/users", authRoutes);
 app.use("/api/users", userRoutes);
+
+app.use(errormiddleware)
 
 app.listen(5005, () => {
     console.log("server is running on port 5005")

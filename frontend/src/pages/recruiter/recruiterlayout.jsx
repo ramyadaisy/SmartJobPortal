@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
+
 function RecruiterLayout() {
     return (
         <div>
@@ -12,4 +13,5 @@ function RecruiterLayout() {
         </div>
     );
 }
+
 export default RecruiterLayout;
