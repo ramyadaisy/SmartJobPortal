@@ -15,7 +15,7 @@ function Register() {
 
   const onSubmit1 = async(data) => {
     try{
-      const response = await API.post("/api/users/register", {...data,role: "recruiter"})
+      const response = await API.post("/api/auth/register", {...data,role: "recruiter"})
       if(response.data.success===true){
         console.log(data.name,data.email,data.age)
         console.log(response.data.message)
