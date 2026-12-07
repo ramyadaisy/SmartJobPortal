@@ -8,7 +8,7 @@ const authmiddleware = require("./middleware/authmiddleware")
 const errormiddleware = require("./middleware/errorhandlemiddleware")
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
-
+const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 
 const allowedorigins = [
@@ -31,7 +31,7 @@ const corsOptions = {
 
 app.use(cors(corsOptions))
 app.use(express.json())
-
+app.use(limiter)
 app.get("/api/get",authmiddleware,(req,res)=>{
     res.json({
         success:true,
