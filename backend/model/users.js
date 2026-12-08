@@ -28,6 +28,10 @@ const userSchema = new mongoose.Schema({
     type:String,
     enum:["jobseeker","recruiter"],
     default:"jobseeker"
+    },
+    profilePhotoKey: {
+        type: String,
+        default: null
     }
 })
 
