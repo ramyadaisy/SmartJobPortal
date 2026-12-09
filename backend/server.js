@@ -13,7 +13,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
-    "smart-job-portal-8zx3.vercel.app"
+    "https://smart-job-portal-8zx3.vercel.app"
 ]
 const corsOptions = {
     origin: function(origin, callback){

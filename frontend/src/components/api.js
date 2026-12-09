@@ -1,6 +1,6 @@
 import axios from "axios"
 
 const API = axios.create({
-    baseURL:"http://localhost:5005"
+    baseURL:"https://smart-job-portal-u4at.vercel.app"
 })
 export default API;
